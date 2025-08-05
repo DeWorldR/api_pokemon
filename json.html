@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f0f4f8;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 400px;
+            margin: 40px auto;
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+            padding: 24px 32px;
+        }
+
+        button {
+            background: #4f8cff;
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            padding: 10px 24px;
+            font-size: 1.1em;
+            cursor: pointer;
+            margin-bottom: 20px;
+            transition: background 0.2s;
+        }
+
+        button:hover {
+            background: #2563eb;
+        }
+
+        ul#container {
+            list-style: none;
+            padding: 0;
+        }
+
+        ul#container li {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            background: #f8fafc;
+            border-radius: 8px;
+            margin-bottom: 12px;
+            padding: 16px;
+            font-size: 1.1em;
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+        }
+
+        ul#container img {
+            width: 80px;
+            height: 80px;
+            object-fit: contain;
+            background: #e0e7ef;
+            border-radius: 8px;
+            border: 1px solid #d1d5db;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <button onclick="fetchData()">ดึงข้อมูล</button>
+        <ul id="container"></ul>
+    </div>
+    <script>
+        async function fetchData() {
+            const userList = document.getElementById('container');
+            userList.innerHTML = '<li>กำลังโหลดข้อมูล...</li>';
+            try {
+                const response = await axios.get('https://pokeapi.co/api/v2/pokemon/necrozma');
+                const data = response.data;
+                userList.innerHTML = '';
+
+                const listItem = document.createElement('li');
+                listItem.innerHTML = `<img src="${data.sprites.front_default}" alt="${data.name}">
+                    <div>
+                        <strong>ชื่อ:</strong> ${data.name}<br>
+                        <strong>น้ำหนัก:</strong> ${data.weight}<br>
+                        <strong>ส่วนสูง:</strong> ${data.height}<br>
+                        <strong>ค่าพลัง:</strong> ${data.base_experience}
+                        <strong>ประเภท:</strong> ${data.types.map(type => type.type.name).join(', ')}
+                        <strong>ความสามารถ:</strong> ${data.abilities.map(ability => ability.ability.name).join(', ')}
+                    </div>`;
+                userList.appendChild(listItem);
+
+            } catch (error) {
+                console.error('เกิดข้อผิดพลาดในการดึงข้อมูล:', error.message);
+                userList.innerHTML = '<li>เกิดข้อผิดพลาดในการดึงข้อมูล</li>';
+            }
+        }
+    </script>
+</body>
+
+</html>
